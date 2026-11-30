@@ -10,6 +10,20 @@
 
 <div align="center">
 
+### What I build
+
+</div>
+
+| | |
+|:--|:--|
+| **돌봄 분석 에이전트** | Hermes Agent 기반 에이전트의 설계·개발을 주도. 모델은 관측 결과를 해석하고, 식별자 매핑과 상태 전이는 코드가 맡도록 책임을 나눴습니다. 고정 사례를 반복 실행하고 모델·도구 호출을 추적해 실패 지점을 찾습니다 |
+| **RAG · 문서 파싱 · OCR** | 문서·메일 검색용 RAG 색인 파이프라인을 팀과 함께 구축. 중단 지점부터 재개하는 배치, 파서 회귀 검증과 품질 평가 분리, Kubernetes 위 OCR API 운영 |
+| **에이전트용 업무 CLI** | 에이전트가 업무 시스템을 직접 다루도록 Dooray·NHN Cloud CLI 를 만들어 공개 |
+
+<br />
+
+<div align="center">
+
 ### AI Agents, by the numbers
 
 <img src="https://img.shields.io/badge/Tokens-97.8B-1a2980?style=for-the-badge&labelColor=0d1117" />
@@ -82,7 +96,7 @@ worker 가 계획 검토부터 리뷰까지 거쳐 낸 PR 을 코디네이터가
 | | |
 |:--|:--|
 | **[dooray-cli](https://github.com/jon890/dooray-cli)** | 사내 업무 도구를 에이전트가 다루도록 감싼 CLI |
-| **[fos-assistant](https://github.com/jon890/fos-assistant)** | Hermes Agent 위에 올린 self-hosted Control Plane. 다중 사용자 대화, 에이전트별 Memory 권한, 사용량 집계 |
+| **[fos-assistant](https://github.com/jon890/fos-assistant)** | Hermes Agent 위에 올린 self-hosted 가족 비서. 다중 사용자 대화, 에이전트별 Memory 권한, 플러그인 승인 카드, 「내 브라우저」 조작 |
 | **[nhncloud-cli](https://github.com/jon890/nhncloud-cli)** | 인스턴스, 클러스터 업그레이드, 로그 조회 자동화 |
 
 </div>
