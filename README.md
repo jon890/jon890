@@ -2,16 +2,22 @@
 AI Agent & Backend Engineer · 8년차 백엔드 개발자  
 Java · Spring · Python | 에이전트 설계·평가·추적 | 문서 파싱·RAG 색인·OCR 운영
 ## What I build
-| 분야 | 하는 일 |
-| --- | --- |
-| **돌봄 분석 에이전트** | Hermes Agent 기반 에이전트의 설계·개발을 주도. 모델은 관측 결과를 해석하고, 식별자 매핑과 상태 전이는 코드가 맡도록 책임을 나눴습니다. 고정 사례를 반복 실행하고 모델·도구 호출을 추적해 실패 지점을 찾습니다. |
-| **RAG · 문서 파싱 · OCR** | 문서·메일 검색용 RAG 색인 파이프라인을 팀과 함께 구축. 중단 지점부터 재개하는 배치, 파서 회귀 검증과 품질 평가 분리, Kubernetes 위 OCR API 운영 |
-| **에이전트용 업무 CLI** | 에이전트가 업무 시스템을 직접 다루도록 Dooray·NHN Cloud CLI를 만들어 공개 |
+### 돌봄 분석 에이전트
+- 돌봄 관측 데이터를 해석하는 Hermes Agent 기반 에이전트의 설계·개발을 주도했습니다.
+- NVIDIA B200에서 에이전트에 쓰이는 오픈웨이트 LLM을 서빙하고 추론 성능을 최적화했습니다.
+- 고정된 사례를 반복 실행하고, 모델 응답과 도구 호출을 추적해 실패 지점을 찾았습니다.
+### Dooray 검색용 RAG 파이프라인
+- Spring Batch로 사내 업무 도구인 Dooray의 문서와 메일을 배치 처리하고, OpenSearch에 색인했습니다. 배치가 중단되면 중단 지점부터 재개하도록 구현했습니다.
+- Docling과 OCR로 문서를 파싱하고, OCR API를 Kubernetes에서 운영했습니다.
+- 파서 변경으로 기존 동작이 깨지는지 확인하는 회귀 검증과 파싱 결과의 품질 평가를 분리했습니다.
+### 에이전트용 업무 CLI
+- 에이전트가 Dooray의 업무·위키·메일을 다룰 수 있도록 `dooray-cli`를 개발하고 공개했습니다.
+- NHN Cloud의 인스턴스·Kubernetes 클러스터·로그를 다룰 수 있도록 `nhncloud-cli`를 개발하고 공개했습니다.
 ## AI Agents, by the numbers
-| 집계 기간 | 처리 토큰 | 에이전트 작업 시간 | 스킬 |
+| 집계 기간 | 처리 토큰 | 에이전트 작업 시간 | 사람 1시간당 에이전트 작업 시간 |
 | --- | ---: | ---: | ---: |
-| 2026.10–2026.11 | 121.0B | 1088h | 36 |
-Claude Code와 Codex 집계이며 토큰에는 캐시 읽기가 포함됩니다. 사람 1시간당 에이전트 작업 시간은 3.4시간입니다. 2026년 10~11월 에이전트 시간은 삭제된 세션을 제외하고 남아 있는 일부 기록만 집계한 값입니다.
+| 2026.10–2026.11 | 121.0B | 1088h | 3.4시간 |
+Claude Code와 Codex 집계이며 토큰에는 캐시 읽기가 포함됩니다. 2026년 10~11월 에이전트 시간은 삭제된 세션을 제외하고 남아 있는 일부 기록만 집계한 값입니다.
 ### 월별 토큰 추이 (2026.07–2026.11)
 ![2026년 7~11월 월별 처리 토큰](https://raw.githubusercontent.com/jon890/jon890/b392c0d/agent-usage.svg)
 | 월 | Claude Code | Codex | 합계 |
@@ -19,29 +25,30 @@ Claude Code와 Codex 집계이며 토큰에는 캐시 읽기가 포함됩니다.
 | 2026.10 | 33.0B | 5.7B | 38.7B |
 | 2026.11 | 66.3B | 16.0B | 82.3B |
 ## How I work with agents
-```text
-me ─ planning ─→ plans (1 plan = 1 PR)
-                   │
-            orch (coordinator)
-   ┌───────────────┼───────────────┐
- worker          worker          worker
- (worktree)      (worktree)      (worktree)
- critic → build → review → PR
-   └───────────────┼───────────────┘
-          verify → merge → cleanup
+**제품 결정은 직접 하고, 단계 인계와 실행은 [orch](https://github.com/jon890/fos-skills/tree/main/skills/orch)로 조율합니다.** 코디네이터가 범위와 완료 기준을 정리하고, 독립적인 작업은 Orca로 워크트리별 워커에게 맡깁니다.
+```mermaid
+flowchart TD
+    A["새 기능"] --> B["스펙 → 기술 설계 → 계획"]
+    B --> C["구현 → 독립 검증 → 문서 후보 추출"]
+    D["작은 수정"] --> E["전체 기능 루프 없이 구현"]
+    E --> F["변경 검증"]
+    C --> G["PR 준비"]
+    F --> G
+    G --> H["코디네이터 확인"]
+    H --> I["머지 큐"]
+    I --> J["작업 공간 정리"]
 ```
-**설계는 직접 합의하고, 실행은 여러 에이전트에 나눠 맡깁니다.** 작업을 PR 단위 계획으로 쪼개 Orca로 worker를 워크트리마다 띄우고, worker가 계획 검토부터 리뷰까지 거쳐 낸 PR을 코디네이터가 검증해 머지합니다.
 ## How I know it works
-- **반복 평가:** 같은 입력을 3번 돌려 3번 모두 통과해야 합격
-- **다른 심사자:** 실행한 모델이 아닌 모델이 버전 붙인 기준표로 채점
-- **추적:** 모델·도구 호출을 한 기록으로 묶어 실패 지점을 찾음
-- **운영 측정:** 로컬에서 30% 빨랐던 변경이 운영 GPU에선 1%여서, 성능은 운영에서 잽니다.
-**에이전트가 낸 결과도, 에이전트가 짠 코드도 같은 기준으로 확인합니다.**
+- **실제 실행:** 스키마·권한·상태 전이처럼 판정이 명확한 조건은 코드로 검사하고, 실제 사용자 경로를 확인합니다.
+- **독립 검증:** 구현 결과는 보고만 믿지 않고 인수 조건과 대조합니다. 동일 커밋의 CI 결과를 재사용하고 CI 밖 검사는 별도로 실행합니다.
+- **에이전트 평가:** 고정 사례를 반복 실행하고, 필요한 경우 별도 평가 기준으로 판단합니다. 모델과 도구 호출을 추적해 실패 지점을 찾습니다.
 ## Stack
-Java · Spring · Python · TypeScript · NestJS · MySQL · Redis · Docker · Kubernetes · Grafana
+![Java, Spring, Python, FastAPI, Kafka, TypeScript, NestJS, MySQL, Redis, Docker, Kubernetes, Grafana](https://skillicons.dev/icons?i=java,spring,python,fastapi,kafka,typescript,nestjs,mysql,redis,docker,kubernetes,grafana&theme=dark&perline=6)
+**Backend:** Spring Batch · JPA
 ## Built with this workflow
 | 프로젝트 | 설명 |
 | --- | --- |
-| [dooray-cli](https://github.com/jon890/dooray-cli) | 사내 업무 도구를 에이전트가 다루도록 감싼 CLI |
-| [fos-assistant](https://github.com/jon890/fos-assistant) | Hermes Agent 위에 올린 self-hosted 가족 비서. 다중 사용자 대화, 에이전트별 Memory 권한, 플러그인 승인 카드, 「내 브라우저」 조작 |
-| [nhncloud-cli](https://github.com/jon890/nhncloud-cli) | 인스턴스, 클러스터 업그레이드, 로그 조회 자동화 |
+| [fos-skills](https://github.com/jon890/fos-skills) | 스펙·설계·구현·검증을 연결하는 개발 스킬 모음. orch가 Orca 워커와 단계 인계, PR 머지·정리를 조율합니다. |
+| [fos-assistant](https://github.com/jon890/fos-assistant) | Hermes Agent 기반 셀프호스팅 Control Plane과 웹 앱. 사용자별 기억 접근 권한과 외부 서비스 연결을 분리하고, 외부 쓰기 승인과 사용량 집계를 관리합니다. |
+| [dooray-cli](https://github.com/jon890/dooray-cli) | Dooray 업무·위키·메일 등을 터미널과 AI 에이전트에서 다루는 CLI |
+| [nhncloud-cli](https://github.com/jon890/nhncloud-cli) | 인스턴스·Kubernetes·로그·배포를 다루는 비공식 NHN Cloud CLI |
