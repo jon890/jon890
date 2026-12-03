@@ -27,6 +27,15 @@ Claude Code와 Codex 집계이며 토큰에는 캐시 읽기가 포함됩니다.
 ## How I work with agents
 **제품 결정은 직접 하고, 단계 인계와 실행은 [orch](https://github.com/jon890/fos-skills/tree/main/skills/orch)로 조율합니다.** 코디네이터가 범위와 완료 기준을 정리하고, 독립적인 작업은 Orca로 워크트리별 워커에게 맡깁니다.
 ```mermaid
+---
+config:
+  look: handDrawn
+  handDrawnSeed: 42
+  theme: base
+  themeVariables:
+    lineColor: '#64748b'
+    fontFamily: 'system-ui, sans-serif'
+---
 flowchart TD
     A["새 기능"] --> B["스펙 → 기술 설계 → 계획"]
     B --> C["구현 → 독립 검증 → 문서 후보 추출"]
@@ -37,6 +46,12 @@ flowchart TD
     G --> H["코디네이터 확인"]
     H --> I["머지 큐"]
     I --> J["작업 공간 정리"]
+    classDef feature fill:#dbeafe,stroke:#2563eb,color:#172554;
+    classDef small fill:#ccfbf1,stroke:#0f766e,color:#134e4a;
+    classDef shared fill:#ffedd5,stroke:#c2410c,color:#7c2d12;
+    class A,B,C feature;
+    class D,E,F small;
+    class G,H,I,J shared;
 ```
 ## How I know it works
 - **실제 실행:** 스키마·권한·상태 전이처럼 판정이 명확한 조건은 코드로 검사하고, 실제 사용자 경로를 확인합니다.
