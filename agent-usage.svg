@@ -1,7 +1,33 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="760" height="236" viewBox="0 0 760 236" role="img" aria-label="Tokens processed per month">
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="236" viewBox="0 0 760 236" role="img" aria-labelledby="title">
+<title id="title">Tokens processed per month, July to November 2026</title>
 <rect width="760" height="236" fill="#0d1117" rx="8"/>
-<text x="64" y="25" fill="#c9d1d9" font-size="13" font-weight="700" font-family="ui-monospace,monospace">Tokens processed / month</text>
-<rect x="528" y="15" width="9" height="9" fill="#26d0ce" rx="2"/><text x="542" y="24" fill="#8b949e" font-size="11" font-family="ui-monospace,monospace">Claude Code</text>
-<rect x="644" y="15" width="9" height="9" fill="#7b61ff" rx="2"/><text x="658" y="24" fill="#8b949e" font-size="11" font-family="ui-monospace,monospace">Codex</text>
-<line x1="64" y1="192.0" x2="740" y2="192.0" stroke="#21262d" stroke-width="1"/><text x="54" y="196.0" fill="#6e7681" font-size="10" text-anchor="end" font-family="ui-monospace,monospace">0</text><line x1="64" y1="118.0" x2="740" y2="118.0" stroke="#21262d" stroke-width="1"/><text x="54" y="122.0" fill="#6e7681" font-size="10" text-anchor="end" font-family="ui-monospace,monospace">30.1B</text><line x1="64" y1="44.0" x2="740" y2="44.0" stroke="#21262d" stroke-width="1"/><text x="54" y="48.0" fill="#6e7681" font-size="10" text-anchor="end" font-family="ui-monospace,monospace">60.3B</text><rect x="129.4" y="160.3" width="94.6" height="28.5" fill="#7b61ff" rx="4"><animate attributeName="height" from="0" to="28.5" dur="1s" fill="freeze"/><animate attributeName="y" from="188.8" to="160.3" dur="1s" fill="freeze"/></rect><rect x="129.4" y="188.8" width="94.6" height="3.2" fill="#26d0ce" rx="4"><animate attributeName="height" from="0" to="3.2" dur="1s" fill="freeze"/><animate attributeName="y" from="192" to="188.8" dur="1s" fill="freeze"/></rect><rect x="354.7" y="131.6" width="94.6" height="14.0" fill="#7b61ff" rx="4"><animate attributeName="height" from="0" to="14.0" dur="1s" fill="freeze"/><animate attributeName="y" from="145.6" to="131.6" dur="1s" fill="freeze"/></rect><rect x="354.7" y="145.6" width="94.6" height="46.4" fill="#26d0ce" rx="4"><animate attributeName="height" from="0" to="46.4" dur="1s" fill="freeze"/><animate attributeName="y" from="192" to="145.6" dur="1s" fill="freeze"/></rect><rect x="580.0" y="44.0" width="94.6" height="8.3" fill="#7b61ff" rx="4"><animate attributeName="height" from="0" to="8.3" dur="1s" fill="freeze"/><animate attributeName="y" from="52.3" to="44.0" dur="1s" fill="freeze"/></rect><rect x="580.0" y="52.3" width="94.6" height="139.7" fill="#26d0ce" rx="4"><animate attributeName="height" from="0" to="139.7" dur="1s" fill="freeze"/><animate attributeName="y" from="192" to="52.3" dur="1s" fill="freeze"/></rect><text x="176.7" y="150.3" fill="#e6edf3" font-size="15" font-weight="700" text-anchor="middle" font-family="ui-monospace,monospace">12.9B</text><text x="176.7" y="213" fill="#8b949e" font-size="12" text-anchor="middle" font-family="ui-monospace,monospace">2026.07</text><text x="402.0" y="121.6" fill="#e6edf3" font-size="15" font-weight="700" text-anchor="middle" font-family="ui-monospace,monospace">24.6B</text><text x="402.0" y="213" fill="#8b949e" font-size="12" text-anchor="middle" font-family="ui-monospace,monospace">2026.08</text><text x="627.3" y="34.0" fill="#e6edf3" font-size="15" font-weight="700" text-anchor="middle" font-family="ui-monospace,monospace">60.3B</text><text x="627.3" y="213" fill="#8b949e" font-size="12" text-anchor="middle" font-family="ui-monospace,monospace">2026.09</text>
+<g font-family="ui-monospace,monospace">
+<text x="64" y="25" fill="#c9d1d9" font-size="13" font-weight="700">Tokens processed / month</text>
+<rect x="528" y="15" width="9" height="9" fill="#26d0ce" rx="2"/><text x="542" y="24" fill="#8b949e" font-size="11">Claude Code</text>
+<rect x="644" y="15" width="9" height="9" fill="#7b61ff" rx="2"/><text x="658" y="24" fill="#8b949e" font-size="11">Codex</text>
+<line x1="64" y1="192" x2="740" y2="192" stroke="#30363d"/><text x="54" y="196" fill="#8b949e" font-size="10" text-anchor="end">0</text>
+<line x1="64" y1="147" x2="740" y2="147" stroke="#30363d"/><text x="54" y="151" fill="#8b949e" font-size="10" text-anchor="end">30B</text>
+<line x1="64" y1="102" x2="740" y2="102" stroke="#30363d"/><text x="54" y="106" fill="#8b949e" font-size="10" text-anchor="end">60B</text>
+<line x1="64" y1="57" x2="740" y2="57" stroke="#30363d"/><text x="54" y="61" fill="#8b949e" font-size="10" text-anchor="end">90B</text>
+<g><title>2026.07 — Total 12.9B</title>
+<rect x="98" y="190.05" width="68" height="1.95" fill="#26d0ce"/><rect x="98" y="172.65" width="68" height="17.40" fill="#7b61ff"/>
+<text x="132" y="163.65" fill="#e6edf3" font-size="14" font-weight="700" text-anchor="middle">12.9B</text><text x="132" y="213" fill="#8b949e" font-size="12" text-anchor="middle">2026.07</text>
+</g>
+<g><title>2026.08 — Total 24.6B</title>
+<rect x="233" y="163.65" width="68" height="28.35" fill="#26d0ce"/><rect x="233" y="155.10" width="68" height="8.55" fill="#7b61ff"/>
+<text x="267" y="146.10" fill="#e6edf3" font-size="14" font-weight="700" text-anchor="middle">24.6B</text><text x="267" y="213" fill="#8b949e" font-size="12" text-anchor="middle">2026.08</text>
+</g>
+<g><title>2026.09 — Total 60.3B</title>
+<rect x="368" y="106.62" width="68" height="85.38" fill="#26d0ce"/><rect x="368" y="101.55" width="68" height="5.07" fill="#7b61ff"/>
+<text x="402" y="92.55" fill="#e6edf3" font-size="14" font-weight="700" text-anchor="middle">60.3B</text><text x="402" y="213" fill="#8b949e" font-size="12" text-anchor="middle">2026.09</text>
+</g>
+<g><title>2026.10 — Total 38.7B; Claude Code 33.0B; Codex 5.7B</title>
+<rect x="503" y="142.50" width="68" height="49.50" fill="#26d0ce"/><rect x="503" y="133.95" width="68" height="8.55" fill="#7b61ff"/>
+<text x="537" y="124.95" fill="#e6edf3" font-size="14" font-weight="700" text-anchor="middle">38.7B</text><text x="537" y="213" fill="#8b949e" font-size="12" text-anchor="middle">2026.10</text>
+</g>
+<g><title>2026.11 — Total 82.3B; Claude Code 66.3B; Codex 16.0B</title>
+<rect x="638" y="92.55" width="68" height="99.45" fill="#26d0ce"/><rect x="638" y="68.55" width="68" height="24.00" fill="#7b61ff"/>
+<text x="672" y="59.55" fill="#e6edf3" font-size="14" font-weight="700" text-anchor="middle">82.3B</text><text x="672" y="213" fill="#8b949e" font-size="12" text-anchor="middle">2026.11</text>
+</g>
+</g>
 </svg>
